@@ -35,6 +35,7 @@ st.set_page_config(
 )
 
 
+
 # ==========================================
 # IDENTIDADE VISUAL
 # ==========================================
@@ -42,43 +43,48 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Fundo geral */
+/* FUNDO GERAL */
 .stApp {
     background: linear-gradient(135deg, #080d1a 0%, #10172a 55%, #11152b 100%);
     color: #f1f5f9;
 }
 
-/* Área principal */
+/* ÁREA PRINCIPAL */
 .block-container {
     max-width: 1050px;
-    padding-top: 2.5rem;
-    padding-bottom: 3rem;
+    padding: 2rem 2rem 3rem;
 }
 
-/* Barra lateral */
+/* BARRA LATERAL */
 [data-testid="stSidebar"] {
     background: #0b1120;
-    border-right: 1px solid #202b43;
+    border-right: 1px solid #263650;
 }
 
-[data-testid="stSidebar"] > div {
-    padding-top: 2rem;
-}
-
-/* Títulos */
-h1, h2, h3 {
+/* TÍTULOS */
+h1, h2, h3, h4, h5, h6 {
     color: #f8fafc !important;
 }
 
-/* Texto */
-p, label, span {
-    color: #cbd5e1;
+/* TEXTOS DO CONTEÚDO */
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] td,
+[data-testid="stMarkdownContainer"] th {
+    color: #e2e8f0 !important;
+    line-height: 1.7 !important;
+    font-size: 16px;
 }
 
-/* Botões */
+/* LINKS */
+a {
+    color: #93c5fd !important;
+}
+
+/* BOTÕES */
 .stButton > button {
     background: linear-gradient(90deg, #2563eb, #7c3aed);
-    color: white;
+    color: #ffffff !important;
     border: none;
     border-radius: 10px;
     padding: 0.65rem 1rem;
@@ -87,72 +93,136 @@ p, label, span {
 }
 
 .stButton > button:hover {
-    border: none;
     filter: brightness(1.15);
     transform: translateY(-1px);
 }
 
-/* Campo de mensagem */
+/* CAMPO DE MENSAGEM */
 [data-testid="stChatInput"] {
-    width: 100%;
-    border: 1px solid #475569;
-    border-radius: 14px;
-    background: #111c31;
-    box-sizing: border-box;
-}
-
-/* Área de texto */
-[data-testid="stChatInput"] textarea {
     background: #111c31 !important;
-    color: #ffffff !important;
+    border: 1px solid #475569 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    width: 100%;
+}
+
+/* ACABAMENTO DO CAMPO DE PERGUNTA */
+[data-testid="stChatInput"] {
+    background: #111c31 !important;
+    border: 1px solid #475569 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.30) !important;
+    padding: 5px !important;
+}
+
+/* ÁREA DE DIGITAÇÃO */
+[data-testid="stChatInput"] textarea {
+    color: #f8fafc !important;
+    background: transparent !important;
     font-size: 16px !important;
-    min-height: 55px;
+    padding: 12px !important;
 }
 
-/* Texto de orientação */
-[data-testid="stChatInput"] textarea::placeholder {
-    color: #cbd5e1 !important;
-    opacity: 1;
+/* BOTÃO DE ENVIO */
+[data-testid="stChatInput"] button {
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    border-radius: 12px !important;
+    color: white !important;
 }
 
-/* Ajustes para celulares */
+/* CELULAR */
 @media (max-width: 768px) {
     [data-testid="stChatInput"] {
-        width: 100%;
-        border-radius: 12px;
+        margin: 0 auto !important;
+        width: 100% !important;
+        border-radius: 13px !important;
     }
 
     [data-testid="stChatInput"] textarea {
         font-size: 16px !important;
-        min-height: 60px;
+        min-height: 48px !important;
     }
 }
 
-[data-testid="stChatInput"] textarea {
-    color: #f8fafc !important;
+/* ÁREA INTERNA DO CAMPO */
+[data-testid="stChatInput"] > div {
+    background: transparent !important;
+    border-radius: 16px !important;
 }
 
-/* Mensagens do chat */
+/* TEXTO DIGITADO */
+[data-testid="stChatInput"] textarea {
+    background: transparent !important;
+    color: #f8fafc !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    caret-color: #93c5fd;
+}
+
+/* PLACEHOLDER */
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+/* BOTÃO DE ENVIAR */
+[data-testid="stChatInput"] button {
+    background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+    color: white !important;
+    border-radius: 10px !important;
+    border: none !important;
+}
+
+/* MENSAGENS DO CHAT */
 [data-testid="stChatMessage"] {
-    background: rgba(22, 33, 55, 0.78);
+    background: rgba(22, 33, 55, 0.92);
     border: 1px solid #263650;
     border-radius: 16px;
     padding: 1rem;
     margin-bottom: 1rem;
 }
 
-/* Blocos de código */
+/* TEXTO DENTRO DAS MENSAGENS */
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] li {
+    color: #e2e8f0 !important;
+    line-height: 1.75 !important;
+}
+
+/* CÓDIGOS */
 [data-testid="stCodeBlock"] {
-    border: 1px solid #334155;
+    border: 1px solid #475569;
     border-radius: 12px;
 }
 
-/* Divisores */
-hr {
-    border-color: #263650;
+[data-testid="stCodeBlock"] pre {
+    overflow-x: auto !important;
 }
 
-/* Cartão de apresentação */
+/* TABELAS */
+[data-testid="stMarkdownContainer"] table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+}
+
+[data-testid="stMarkdownContainer"] th {
+    background: #263650 !important;
+    color: #ffffff !important;
+}
+
+[data-testid="stMarkdownContainer"] td {
+    background: #111c31;
+    color: #e2e8f0 !important;
+}
+
+/* DIVISORES */
+hr {
+    border-color: #334155;
+}
+
+/* CARTÃO DE APRESENTAÇÃO */
 .hero-card {
     background: linear-gradient(135deg, #172554, #312e81);
     border: 1px solid #3b4b91;
@@ -167,15 +237,15 @@ hr {
 }
 
 .hero-card p {
-    color: #dbeafe;
+    color: #dbeafe !important;
     font-size: 1.05rem;
 }
 
-/* Etiqueta */
+/* ETIQUETA */
 .tag {
     display: inline-block;
     background: rgba(96, 165, 250, 0.15);
-    color: #93c5fd;
+    color: #93c5fd !important;
     border: 1px solid rgba(96, 165, 250, 0.35);
     padding: 5px 12px;
     border-radius: 20px;
@@ -183,7 +253,7 @@ hr {
     margin-bottom: 12px;
 }
 
-/* Cartões de recursos */
+/* CARTÕES DE RECURSOS */
 .feature-card {
     background: #111c31;
     border: 1px solid #263650;
@@ -193,25 +263,68 @@ hr {
 }
 
 .feature-card strong {
-    color: #e2e8f0;
+    color: #f1f5f9 !important;
     display: block;
     margin-bottom: 7px;
 }
 
 .feature-card small {
-    color: #94a3b8;
+    color: #cbd5e1 !important;
 }
 
-/* Rodapé */
+/* RODAPÉ */
 .footer {
     text-align: center;
-    color: #64748b;
+    color: #94a3b8 !important;
     font-size: 0.8rem;
     padding-top: 2rem;
 }
 
+/* AJUSTES PARA CELULARES */
+@media (max-width: 768px) {
+
+    .block-container {
+        padding: 1rem 0.8rem 2rem;
+    }
+
+    .hero-card {
+        padding: 1.3rem;
+        border-radius: 16px;
+    }
+
+    .hero-card h1 {
+        font-size: 1.8rem;
+    }
+
+    [data-testid="stChatMessage"] {
+        padding: 0.85rem;
+        border-radius: 13px;
+    }
+
+    [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] li {
+        font-size: 15px !important;
+        line-height: 1.7 !important;
+    }
+
+    [data-testid="stChatInput"] {
+        border-radius: 13px !important;
+        width: 100%;
+    }
+
+    [data-testid="stChatInput"] textarea {
+        font-size: 16px !important;
+        min-height: 48px;
+    }
+
+    [data-testid="stMarkdownContainer"] table {
+        font-size: 13px;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ==========================================
