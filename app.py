@@ -361,6 +361,7 @@ for mensagem in st.session_state.messages:
         st.markdown(mensagem["content"])
 
 
+
 # ==========================================
 # ENVIO DE MENSAGENS
 # ==========================================
@@ -380,10 +381,19 @@ if pergunta:
     with st.chat_message("assistant"):
 
         try:
-            resposta = st.write_stream(
-                st.session_state.chat.send_message_stream(pergunta)
-            )
+            # Recebe as respostas em formato de streaming
+            fluxo = st.session_state.chat.send_message_stream(pergunta)
 
+            # Extrai somente o texto de cada resposta
+            def gerar_texto():
+                for parte in fluxo:
+                    if parte.text:
+                        yield parte.text
+
+            # Exibe somente o texto no Streamlit
+            resposta = st.write_stream(gerar_texto())
+
+            # Salva a resposta no histórico
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": resposta
@@ -393,6 +403,7 @@ if pergunta:
             st.error(f"Ocorreu um erro ao gerar a resposta: {erro}")
 
             st.session_state.messages.pop()
+
 
 
 # ==========================================
