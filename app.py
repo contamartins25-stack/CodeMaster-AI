@@ -94,9 +94,38 @@ p, label, span {
 
 /* Campo de mensagem */
 [data-testid="stChatInput"] {
-    border: 1px solid #334155;
+    width: 100%;
+    border: 1px solid #475569;
     border-radius: 14px;
     background: #111c31;
+    box-sizing: border-box;
+}
+
+/* Área de texto */
+[data-testid="stChatInput"] textarea {
+    background: #111c31 !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    min-height: 55px;
+}
+
+/* Texto de orientação */
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #cbd5e1 !important;
+    opacity: 1;
+}
+
+/* Ajustes para celulares */
+@media (max-width: 768px) {
+    [data-testid="stChatInput"] {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    [data-testid="stChatInput"] textarea {
+        font-size: 16px !important;
+        min-height: 60px;
+    }
 }
 
 [data-testid="stChatInput"] textarea {
